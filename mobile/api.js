@@ -1,7 +1,7 @@
 
 import * as SecureStore from 'expo-secure-store';
 
-const API_BASE_URL = 'http://192.168.0.98:5000';
+const API_BASE_URL = 'https://examx-domq.onrender.com';
 const AUTH_TOKEN_KEY = 'examx_auth_token';
 
 export async function saveAuthToken(token) {
@@ -25,7 +25,7 @@ export async function apiRequest(endpoint, options = {}) {
 
   const timeout = setTimeout(() => {
     controller.abort();
-  }, 10000);
+  }, 60000);
 
   try {
     const response = await fetch(`${API_BASE_URL}${endpoint}`, {
@@ -50,13 +50,13 @@ export async function apiRequest(endpoint, options = {}) {
   } catch (error) {
     if (error.name === 'AbortError') {
       throw new Error(
-        'Connection timed out. Please check your network.'
+        'The server is taking longer than expected. Please try again.'
       );
     }
 
     if (error instanceof TypeError) {
       throw new Error(
-        'Cannot connect to the ExamX server. Check your Wi-Fi and backend.'
+        'Cannot connect to the ExamX server. Please check your internet connection and try again.'
       );
     }
 
