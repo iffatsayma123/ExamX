@@ -1,57 +1,66 @@
 # ExamX — Smart MCQ Practice & Performance Tracking Application
 
-**A Full-Stack Mobile Application for Interactive Exam Preparation**
+**A Full-Stack Cloud-Connected Mobile Application for Interactive Exam Preparation**
 
-[![React Native](https://img.shields.io/badge/React_Native-Mobile_Application-61DAFB?logo=react)](https://reactnative.dev/)
+[![React Native](https://img.shields.io/badge/React_Native-Mobile-61DAFB?logo=react)](https://reactnative.dev/)
 [![Expo](https://img.shields.io/badge/Expo-Framework-000020?logo=expo)](https://expo.dev/)
 [![Node.js](https://img.shields.io/badge/Node.js-Backend-339933?logo=nodedotjs)](https://nodejs.org/)
 [![Express.js](https://img.shields.io/badge/Express.js-REST_API-000000?logo=express)](https://expressjs.com/)
-[![MongoDB](https://img.shields.io/badge/MongoDB-Database-47A248?logo=mongodb)](https://www.mongodb.com/)
-![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?logo=javascript)
-![Project Status](https://img.shields.io/badge/Status-Prototype_Completed-success)
+[![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?logo=mongodb)](https://www.mongodb.com/)
+[![Render](https://img.shields.io/badge/Render-Cloud_Hosting-46E3B7?logo=render)](https://render.com/)
+![Status](https://img.shields.io/badge/Status-Prototype_Completed-success)
+![Deployment](https://img.shields.io/badge/Backend-Deployed-success)
+![Testing](https://img.shields.io/badge/iPhone-Functionally_Tested-success)
 
 ---
 
 ## 1. Project Overview
 
-**ExamX** is a full-stack, mobile-based Multiple Choice Question (MCQ) practice application developed as a university software development project.
+ExamX is a full-stack, mobile-based Multiple Choice Question (MCQ) practice application developed as a university software development project.
 
-The application is designed to provide students with a convenient and interactive platform for practicing examination questions, evaluating their knowledge, and monitoring their academic performance.
+The application provides students with an interactive platform for practicing examination questions, evaluating their knowledge and monitoring their academic performance.
 
-Traditional MCQ practice methods often lack instant evaluation, structured performance records, and convenient access to previous attempts. ExamX addresses these limitations by combining an interactive mobile interface with a secure backend and cloud-based database.
+Students can register, log in, participate in timed quizzes, receive immediate results, review answers and track their previous quiz performance.
 
-The system allows students to register, log in, participate in timed MCQ quizzes, receive immediate results, review their answers, and track previous quiz performance.
-
-ExamX uses **React Native with Expo** for the mobile application, **Node.js and Express.js** for backend services, and **MongoDB Atlas** for cloud-based data storage.
+ExamX uses React Native with Expo for the mobile application, Node.js and Express.js for backend services, MongoDB Atlas for cloud-based data storage and Render for backend hosting.
 
 ### Project Highlights
 
 - Mobile-first examination practice platform
 - Full-stack JavaScript development
-- Secure student authentication
+- JWT-based student authentication
 - Timed MCQ examinations
 - Automatic result calculation
 - Detailed answer review
 - Cloud-based quiz history
 - Student-specific performance tracking
-- RESTful API integration
-- Functional prototype tested on a physical mobile device
+- HTTPS REST API integration
+- Deployed cloud backend
+- Functional testing on a physical iPhone
+
+### Live Backend
+
+- API Base URL: https://examx-domq.onrender.com
+- Health Check: https://examx-domq.onrender.com/health
+
+The mobile application communicates with the deployed backend without requiring a locally running Node.js server.
 
 ---
 
 ## 2. Problem Statement
 
-Students often prepare for examinations using printed question banks, handwritten notes, and online resources that do not provide a unified mechanism for evaluating performance.
+Traditional examination preparation methods often lack a unified mechanism for evaluating and tracking student performance.
 
-Several challenges arise from these traditional methods:
+Common challenges include:
 
-1. **Limited performance tracking:** Students may struggle to measure improvement across multiple practice sessions.
-2. **Manual result calculation:** Evaluating answers manually is time-consuming and can introduce mistakes.
-3. **Lack of structured history:** Previous examination attempts are often not stored systematically.
-4. **Difficulty identifying mistakes:** Students may not have a convenient way to revisit incorrect answers.
-5. **Fragmented learning experience:** Practice questions, results, and performance records may exist across separate resources.
+1. Limited performance tracking across practice sessions.
+2. Time-consuming manual result calculation.
+3. Lack of structured examination history.
+4. Difficulty identifying and reviewing mistakes.
+5. Fragmented learning resources.
+6. Limited accessibility to previous performance records.
 
-ExamX aims to address these challenges through a centralized mobile application that integrates examination practice, automated evaluation, and historical performance monitoring.
+ExamX addresses these challenges through a centralized mobile application integrating examination practice, automated evaluation and cloud-based performance monitoring.
 
 ---
 
@@ -59,22 +68,22 @@ ExamX aims to address these challenges through a centralized mobile application 
 
 ### Primary Objective
 
-To design and develop a functional mobile MCQ practice application that enables students to prepare for examinations, evaluate their performance, and maintain personal quiz records.
+To develop a functional mobile MCQ practice application that enables students to prepare for examinations, evaluate their performance and maintain personal quiz records.
 
 ### Specific Objectives
 
-- Develop a user-friendly mobile interface using React Native.
-- Implement student registration and login.
-- Secure API access using JSON Web Tokens.
+- Develop a user-friendly mobile interface.
+- Implement student registration and authentication.
+- Protect API access using JSON Web Tokens.
 - Create an interactive MCQ examination interface.
-- Introduce a countdown timer for quiz sessions.
-- Automatically calculate scores after quiz completion.
-- Display correct and incorrect answers for review.
-- Store quiz attempts in a cloud database.
-- Retrieve individual student examination history.
-- Present student-specific performance statistics.
-- Integrate mobile and backend components through REST APIs.
-- Test the complete application workflow on a mobile device.
+- Introduce countdown-based quiz sessions.
+- Automatically calculate examination results.
+- Provide correct and incorrect answer review.
+- Store quiz attempts in MongoDB Atlas.
+- Retrieve student-specific examination history.
+- Present individual performance statistics.
+- Deploy the backend to a cloud hosting platform.
+- Test the integrated application on a physical mobile device.
 
 ---
 
@@ -82,78 +91,62 @@ To design and develop a functional mobile MCQ practice application that enables 
 
 ### 4.1 Student Registration
 
-New students can create an account using the registration interface.
+New students can create accounts through the registration interface. The backend validates submitted information and creates student records.
 
-The registration process communicates with the backend, which validates the submitted information and creates the student account.
+### 4.2 Student Login
 
-### 4.2 Secure Student Login
-
-Registered students can log in using their account credentials.
-
-The backend authenticates the student and issues a JSON Web Token (JWT) that is used for subsequent authenticated API requests.
+Registered students can authenticate using their credentials. The backend issues a JWT for subsequent authenticated requests.
 
 ### 4.3 Student Dashboard
 
-The home screen serves as the main entry point of the application.
-
-It provides access to the available quiz workflow and student-related information.
+The home screen provides access to the quiz workflow and student-related information.
 
 ### 4.4 Quiz Instructions
 
-Before starting a quiz, students can view the examination instructions.
-
-This screen helps students understand the quiz process before beginning their practice session.
+Students can review examination instructions before starting a quiz.
 
 ### 4.5 Interactive MCQ Examination
 
-The application provides an interactive interface for answering multiple-choice questions.
+The examination interface supports:
 
-Key capabilities include:
-
-- Displaying questions and answer options
-- Selecting answers
-- Navigating through the quiz
-- Managing quiz progress
-- Monitoring remaining examination time
-- Submitting the completed quiz
+- Multiple-choice questions
+- Answer selection
+- Question navigation
+- Quiz progress monitoring
+- Countdown timer
+- Quiz submission
 
 ### 4.6 Countdown Timer
 
-A countdown timer is integrated into the quiz interface to simulate a time-constrained examination environment.
-
-This encourages students to practice time management while answering questions.
+The integrated countdown timer simulates a time-constrained examination environment and encourages effective time management.
 
 ### 4.7 Automatic Result Calculation
 
-After quiz submission, the application evaluates the student's responses and calculates the result.
-
-Students receive immediate feedback on their performance without requiring manual evaluation.
+The application evaluates student responses and displays the calculated score after quiz submission.
 
 ### 4.8 Answer Review
 
-Students can review their submitted answers and compare them with the correct answers.
-
-This functionality helps identify mistakes and supports learning through feedback.
+Students can compare their submitted answers with the correct answers and identify mistakes.
 
 ### 4.9 Quiz History
 
-Completed quiz attempts can be saved to MongoDB Atlas through the backend API.
-
-Authenticated students can retrieve their previous attempts, allowing them to revisit earlier performance records.
+Completed quiz attempts are stored in MongoDB Atlas through the deployed backend. Students can retrieve their previous examination records.
 
 ### 4.10 Performance Statistics
 
-ExamX provides student-specific performance information based on stored quiz attempts.
-
-This allows students to monitor their quiz activity and review their results over time.
+Student-specific statistics are calculated from stored quiz attempts, allowing students to monitor their performance.
 
 ### 4.11 Student Profile
 
-The profile screen displays student account information and relevant personal statistics retrieved through authenticated backend requests.
+The profile screen displays authenticated student information, quiz history and relevant performance statistics.
 
 ### 4.12 Logout
 
-Students can log out of the application, ending their locally authenticated session.
+Students can log out, ending their locally authenticated session.
+
+### 4.13 Cloud Connectivity
+
+The mobile application communicates with the Render-hosted backend over HTTPS. Authentication, quiz storage and history retrieval operate through cloud services.
 
 ---
 
@@ -162,79 +155,62 @@ Students can log out of the application, ending their locally authenticated sess
 | Layer | Technology | Purpose |
 |---|---|---|
 | Mobile frontend | React Native | Cross-platform mobile interface |
-| Development framework | Expo | Mobile development and testing |
+| Development framework | Expo SDK 58 | Mobile development and testing |
 | Programming language | JavaScript | Frontend and backend logic |
-| Backend runtime | Node.js | Server-side JavaScript execution |
+| Backend runtime | Node.js | Server-side execution |
 | Web framework | Express.js | REST API development |
 | Database | MongoDB Atlas | Cloud-based data storage |
-| Data modeling | Mongoose | MongoDB schemas and models |
+| Data modeling | Mongoose | Database schemas and models |
 | Authentication | JWT | Authenticated API access |
-| Mobile token storage | Expo SecureStore | Secure local token storage |
-| Package management | npm | Dependency installation |
-| Version control | Git | Source code version management |
-| Source hosting | GitHub | Repository hosting and collaboration |
+| Token storage | Expo SecureStore | Secure local token storage |
+| Cloud hosting | Render | Backend deployment |
+| Communication | HTTPS / JSON | Client-server communication |
+| Package management | npm | Dependency management |
+| Version control | Git | Source code management |
+| Source hosting | GitHub | Repository hosting |
+| Device testing | Expo Go | Physical mobile testing |
 
 ---
 
 ## 6. System Architecture
 
-ExamX follows a client-server architecture with three main layers:
+ExamX follows a three-layer client-server architecture.
 
-1. **Presentation Layer:** React Native mobile application.
-2. **Application Layer:** Node.js and Express.js backend.
-3. **Data Layer:** MongoDB Atlas database.
+### Presentation Layer
+
+React Native mobile application responsible for student interaction, quiz participation, results and profile presentation.
+
+### Application Layer
+
+Node.js and Express.js backend hosted on Render, responsible for authentication, request processing and database communication.
+
+### Data Layer
+
+MongoDB Atlas cloud database responsible for storing student accounts and quiz attempts.
 
 ### Architecture Diagram
 
-```text
-                 ┌───────────────────────────┐
-                 │       STUDENT / USER      │
-                 └─────────────┬─────────────┘
-                               │
-                               ▼
-                 ┌───────────────────────────┐
-                 │   REACT NATIVE MOBILE APP │
-                 │                           │
-                 │  • Registration / Login   │
-                 │  • Home Dashboard         │
-                 │  • Quiz Interface         │
-                 │  • Result & Review        │
-                 │  • Profile & Statistics   │
-                 └─────────────┬─────────────┘
-                               │
-                         HTTP / JSON
-                               │
-                               ▼
-                 ┌───────────────────────────┐
-                 │   NODE.JS + EXPRESS API   │
-                 │                           │
-                 │  • Authentication         │
-                 │  • JWT Verification       │
-                 │  • Quiz Attempt Handling  │
-                 │  • User Data Retrieval    │
-                 └─────────────┬─────────────┘
-                               │
-                           Mongoose
-                               │
-                               ▼
-                 ┌───────────────────────────┐
-                 │       MONGODB ATLAS       │
-                 │                           │
-                 │  • Student Accounts       │
-                 │  • Quiz Attempts          │
-                 │  • Performance Records    │
-                 └───────────────────────────┘
+```mermaid
+flowchart TD
+    A[Student / User] --> B[React Native Mobile App]
+    B -->|HTTPS REST API| C[Render Cloud Server]
+    C --> D[Node.js and Express.js]
+    D --> E[JWT Authentication]
+    D --> F[Mongoose]
+    F --> G[(MongoDB Atlas)]
+    G --> H[Student Accounts]
+    G --> I[Quiz Attempts]
 ```
 
 ### Communication Flow
 
 1. A student performs an action through the mobile application.
-2. The mobile application sends an HTTP request to the backend.
-3. Protected requests include a JWT for authentication.
-4. The backend validates the request and performs the necessary operation.
-5. MongoDB Atlas stores or retrieves the required data.
+2. The application sends an HTTPS request to the deployed backend.
+3. Protected requests include an authentication token.
+4. The backend validates the request.
+5. MongoDB Atlas stores or retrieves the required information.
 6. The backend returns a JSON response.
-7. The mobile application displays the resulting information.
+7. The application displays the resulting information.
 
 ---
 
@@ -242,64 +218,55 @@ ExamX follows a client-server architecture with three main layers:
 
 ```text
 ExamX/
-│
-├── backend/
-│   │
-│   ├── models/
-│   │   ├── User.js
-│   │   └── QuizAttempt.js
-│   │
-│   ├── index.js
-│   ├── package.json
-│   ├── package-lock.json
-│   └── .gitignore
-│
-├── mobile/
-│   │
-│   ├── assets/
-│   │   ├── icon.png
-│   │   ├── splash-icon.png
-│   │   └── ...
-│   │
-│   ├── App.js
-│   ├── index.js
-│   ├── api.js
-│   ├── questions.js
-│   │
-│   ├── LoginScreen.js
-│   ├── RegisterScreen.js
-│   ├── HomeScreen.js
-│   ├── QuizInstructionsScreen.js
-│   ├── QuizScreen.js
-│   ├── ResultsScreen.js
-│   ├── ProfileScreen.js
-│   │
-│   ├── app.json
-│   ├── package.json
-│   ├── package-lock.json
-│   └── .gitignore
-│
-├── .gitignore
-└── README.md
+|
+|-- backend/
+|   |-- models/
+|   |   |-- User.js
+|   |   `-- QuizAttempt.js
+|   |-- index.js
+|   |-- package.json
+|   |-- package-lock.json
+|   `-- .gitignore
+|
+|-- mobile/
+|   |-- assets/
+|   |-- App.js
+|   |-- index.js
+|   |-- api.js
+|   |-- questions.js
+|   |-- LoginScreen.js
+|   |-- RegisterScreen.js
+|   |-- HomeScreen.js
+|   |-- QuizInstructionsScreen.js
+|   |-- QuizScreen.js
+|   |-- ResultsScreen.js
+|   |-- ProfileScreen.js
+|   |-- app.json
+|   |-- package.json
+|   |-- package-lock.json
+|   `-- .gitignore
+|
+|-- .gitignore
+`-- README.md
 ```
 
 ### Important Files
 
 | File | Responsibility |
 |---|---|
-| `backend/index.js` | Express server, API endpoints, authentication and backend logic |
-| `backend/models/User.js` | Student account data model |
-| `backend/models/QuizAttempt.js` | Quiz attempt data model |
-| `mobile/App.js` | Main application and screen flow |
-| `mobile/api.js` | Backend communication and authentication-related API operations |
-| `mobile/questions.js` | Quiz question data |
-| `mobile/LoginScreen.js` | Student login interface |
-| `mobile/RegisterScreen.js` | Student registration interface |
-| `mobile/HomeScreen.js` | Main dashboard |
-| `mobile/QuizInstructionsScreen.js` | Pre-quiz instructions |
-| `mobile/QuizScreen.js` | Interactive MCQ quiz |
-| `mobile/ResultsScreen.js` | Quiz results and answer review |
-| `mobile/ProfileScreen.js` | Student profile and statistics |
+| backend/index.js | Express server, authentication and API logic |
+| backend/models/User.js | Student account model |
+| backend/models/QuizAttempt.js | Quiz attempt model |
+| mobile/App.js | Main application and screen flow |
+| mobile/api.js | Cloud API communication and token operations |
+| mobile/questions.js | Quiz question data |
+| mobile/LoginScreen.js | Login interface |
+| mobile/RegisterScreen.js | Registration interface |
+| mobile/HomeScreen.js | Student dashboard |
+| mobile/QuizInstructionsScreen.js | Examination instructions |
+| mobile/QuizScreen.js | Interactive MCQ examination |
+| mobile/ResultsScreen.js | Results and answer review |
+| mobile/ProfileScreen.js | Profile, history and statistics |
 
 ---
 
@@ -309,73 +276,52 @@ ExamX uses MongoDB Atlas as its cloud database and Mongoose for defining and man
 
 ### User Model
 
-The `User` model represents registered student accounts and stores the information needed to identify and authenticate students.
+Represents registered student accounts and stores information required for identification and authentication.
 
 ### QuizAttempt Model
 
-The `QuizAttempt` model represents completed quiz sessions and supports the application's quiz history and performance tracking functionality.
+Represents completed quiz sessions and supports examination history and performance tracking.
 
-### Data Relationships
+### Data Relationship
 
-```text
-          STUDENT ACCOUNT
-                 │
-                 │ One student
-                 │
-                 ▼
-          QUIZ ATTEMPTS
-                 │
-                 ├── Attempt 1
-                 ├── Attempt 2
-                 ├── Attempt 3
-                 └── ...
+```mermaid
+erDiagram
+    USER ||--o{ QUIZ_ATTEMPT : completes
 ```
 
-Each stored quiz attempt is associated with its respective student account, enabling user-specific retrieval of quiz history and statistics.
+One student can have multiple quiz attempts. Each attempt is associated with its respective student account.
+
+This relationship enables student-specific history retrieval and performance monitoring.
 
 ---
 
 ## 9. REST API Overview
 
-The backend exposes RESTful endpoints used by the mobile application.
+**Base URL:** https://examx-domq.onrender.com
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/health` | Check backend availability |
-| POST | `/api/register` | Register a student account |
-| POST | `/api/login` | Authenticate a student |
-| GET | `/api/auth/me` | Retrieve the authenticated student |
-| POST | `/api/quiz-attempts` | Save a completed quiz attempt |
-| GET | `/api/quiz-attempts` | Retrieve the student's quiz history |
+| Method | Endpoint | Authentication | Purpose |
+|---|---|---|---|
+| GET | /health | No | Backend health check |
+| POST | /api/register | No | Register a student |
+| POST | /api/login | No | Authenticate a student |
+| GET | /api/auth/me | JWT | Retrieve authenticated student |
+| POST | /api/quiz-attempts | JWT | Save a completed quiz attempt |
+| GET | /api/quiz-attempts | JWT | Retrieve student quiz history |
 
 ### Authentication Flow
 
-```text
-Student enters credentials
-           │
-           ▼
-Mobile sends login request
-           │
-           ▼
-Backend verifies credentials
-           │
-           ▼
-Backend generates JWT
-           │
-           ▼
-Mobile stores authentication token
-           │
-           ▼
-Authenticated API requests
-           │
-           ▼
-Backend verifies JWT
-           │
-           ▼
-Authorized data access
+```mermaid
+flowchart TD
+    A[Student enters credentials] --> B[Login request]
+    B --> C[Backend validates credentials]
+    C --> D[Generate JWT]
+    D --> E[Store token using SecureStore]
+    E --> F[Authenticated API request]
+    F --> G[Backend verifies JWT]
+    G --> H[Authorized data access]
 ```
 
-Protected API endpoints use the authenticated student's identity to access the appropriate records.
+Protected API endpoints use the authenticated student's identity when accessing student-specific records.
 
 ---
 
@@ -383,13 +329,12 @@ Protected API endpoints use the authenticated student's identity to access the a
 
 ### 10.1 Prerequisites
 
-Before running ExamX, ensure the following tools are available:
-
 - Node.js and npm
 - Git
-- A MongoDB Atlas database
 - Expo Go on a compatible smartphone
-- A computer and mobile device with network access
+- Computer and smartphone with internet access
+
+A separate MongoDB Atlas account is required only when running an independent backend instance.
 
 ### 10.2 Clone the Repository
 
@@ -398,23 +343,51 @@ git clone https://github.com/iffatsayma123/ExamX.git
 cd ExamX
 ```
 
-### 10.3 Backend Setup
+### 10.3 Install Mobile Dependencies
 
-Navigate to the backend directory:
+```bash
+cd mobile
+npm ci
+```
+
+### 10.4 Cloud API Configuration
+
+The mobile application is already configured to use the deployed backend.
+
+File: `mobile/api.js`
+
+```javascript
+const API_BASE_URL = 'https://examx-domq.onrender.com';
+```
+
+The API request timeout is configured to 60 seconds to accommodate potential cloud server startup delays.
+
+No local Node.js backend is required when using the deployed service.
+
+### 10.5 Run the Mobile Application
+
+```bash
+npx expo start --tunnel
+```
+
+1. Install Expo Go on a compatible smartphone.
+2. Start the Expo development server.
+3. Scan the generated QR code.
+4. Open ExamX in Expo Go.
+5. Register or log in to begin using the application.
+
+The Expo development server must remain running while testing through Expo Go.
+
+### 10.6 Optional Local Backend Setup
+
+To run an independent backend instance, navigate to the backend directory:
 
 ```bash
 cd backend
+npm ci
 ```
 
-Install dependencies:
-
-```bash
-npm install
-```
-
-Create a `.env` file inside the `backend` folder.
-
-Add the following configuration:
+Create a `.env` file inside the backend directory:
 
 ```env
 MONGODB_URI=your_mongodb_atlas_connection_string
@@ -422,15 +395,11 @@ JWT_SECRET=your_128_character_hexadecimal_secret
 PORT=5000
 ```
 
-Generate a secure 64-byte hexadecimal JWT secret using Node.js:
+Generate a secure JWT secret:
 
 ```bash
 node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
 ```
-
-Copy the generated value into `JWT_SECRET`.
-
-**Never publish your actual MongoDB connection string or JWT secret.**
 
 Start the backend:
 
@@ -438,229 +407,175 @@ Start the backend:
 node index.js
 ```
 
-The backend should connect to MongoDB Atlas and begin listening on the configured port.
+For local mobile testing, update the API base URL to the reachable LAN address of the computer hosting the backend.
 
-### 10.4 Mobile Application Setup
-
-Open another terminal and navigate to the mobile folder from the repository root:
-
-```bash
-cd mobile
-```
-
-Install the required dependencies:
-
-```bash
-npm install
-```
-
-### 10.5 Configure the Backend API Address
-
-Open:
-
-`mobile/api.js`
-
-Locate the `API_BASE_URL` configuration.
-
-Set it to an address reachable from your smartphone:
-
-```javascript
-const API_BASE_URL = 'http://YOUR_COMPUTER_LAN_IP:5000';
-```
-
-For example, if your computer's local IP address is `192.168.1.10`, use:
-
-```javascript
-const API_BASE_URL = 'http://192.168.1.10:5000';
-```
-
-The IP address above is only an example.
-
-To find your computer's local IP address on Windows, run:
-
-```powershell
-ipconfig
-```
-
-Look for the IPv4 address of your active network adapter.
-
-**Important:** The backend must be running, and your smartphone must be able to reach the computer hosting it. Expo's tunnel mode does not automatically expose your local Express backend.
-
-### 10.6 Run the Mobile Application
-
-From the `mobile` directory:
-
-```bash
-npx expo start --tunnel
-```
-
-Then:
-
-1. Install Expo Go on your smartphone.
-2. Start the Expo development server.
-3. Open the application using the Expo Go connection method.
-4. Ensure the backend is running.
-5. Register or log in to begin using ExamX.
+Never publish actual database credentials or JWT secrets.
 
 ---
 
 ## 11. Application Workflow
 
-The student journey follows these stages:
-
-```text
-          LAUNCH APPLICATION
-                  │
-                  ▼
-           LOGIN / REGISTER
-                  │
-                  ▼
-            HOME DASHBOARD
-                  │
-                  ▼
-           QUIZ INSTRUCTIONS
-                  │
-                  ▼
-              START QUIZ
-                  │
-                  ▼
-            ANSWER QUESTIONS
-                  │
-                  ▼
-             SUBMIT QUIZ
-                  │
-                  ▼
-            RESULT DISPLAY
-                  │
-                  ▼
-             ANSWER REVIEW
-                  │
-                  ▼
-          SAVE QUIZ ATTEMPT
-                  │
-                  ▼
-        HISTORY & STATISTICS
+```mermaid
+flowchart TD
+    A[Launch Application] --> B[Login or Register]
+    B --> C[Home Dashboard]
+    C --> D[Quiz Instructions]
+    D --> E[Start Quiz]
+    E --> F[Answer Questions]
+    F --> G[Submit Quiz]
+    G --> H[Results and Answer Review]
+    H --> I[Save Quiz Attempt]
+    I --> J[Cloud Database]
+    J --> K[History and Statistics]
+    C --> L[Student Profile]
+    L --> K
+    L --> M[Logout]
 ```
-
-Students can also access their profile and log out of the application.
 
 ---
 
 ## 12. Security Implementation
 
-Security is an important part of the ExamX backend and authentication workflow.
-
 ### JWT Authentication
 
-The application uses JSON Web Tokens to authenticate students when accessing protected backend endpoints.
+Protected API endpoints use JSON Web Tokens to authenticate students.
 
 ### Password Protection
 
-The backend implements password hashing for account credentials rather than relying on plain-text password storage.
-
-### Protected API Endpoints
-
-Authenticated endpoints validate the supplied JWT before returning student-specific information.
+The backend implements password hashing instead of storing plain-text passwords.
 
 ### Student Data Isolation
 
-Quiz history and student-specific data are accessed using the authenticated user's identity.
+Student-specific information and quiz history are retrieved using the authenticated user's identity.
 
 ### Environment Variables
 
-Sensitive backend configuration values are stored in a local `.env` file rather than hardcoded into publicly committed source files.
+Sensitive configuration values are maintained through local environment files or Render environment variables.
 
-### Mobile Token Storage
+### Secure Token Storage
 
-The mobile application uses Expo SecureStore for local authentication token storage.
+The mobile application uses Expo SecureStore to store authentication tokens.
 
-### GitHub Repository Protection
+### HTTPS Communication
 
-The `.gitignore` configuration excludes sensitive and unnecessary files, including:
+The deployed mobile API communicates with the Render backend using HTTPS.
 
-- `.env` files
-- `node_modules`
-- Local Git metadata
-- Temporary development files
-- Build artifacts
+### Database Network Access
 
-The application is a university prototype. Additional security reviews, production infrastructure, and operational controls would be required before deploying it as a public service.
+MongoDB Atlas network access is configured to permit the authorized backend connection, including Render's configured outbound network ranges.
+
+### Repository Protection
+
+Git ignore rules exclude sensitive and unnecessary development files, including environment files and installed dependencies.
+
+### Dependency Security Audit
+
+Dependency security remediation was performed before final cloud-connected functional testing.
+
+| Severity | Backend Remaining | Mobile Original | Mobile Remaining |
+|---|---:|---:|---:|
+| Critical | 0 | 1 | 0 |
+| High | 0 | 1 | 0 |
+| Moderate | 0 | 5 | 3 |
+| Low | 0 | 1 | 0 |
+| Total | 0 | 8 | 3 |
+
+The mobile dependency audit findings were reduced by 62.5%.
+
+Critical and high-severity findings were resolved. Three moderate mobile dependency findings remain because the available forced remediation proposes a breaking Expo downgrade.
+
+The reported results reflect the development audit conducted on December 19, 2026. They do not constitute a comprehensive production security certification.
 
 ---
 
 ## 13. Testing and Validation
 
-The prototype was tested through its primary student workflows using a physical mobile device.
+ExamX was functionally tested on a physical iPhone using Expo Go, with the backend deployed on Render and the database hosted on MongoDB Atlas.
 
-### Functional Testing
+### Functional Testing Results
 
 | Test Case | Expected Result | Status |
 |---|---|---|
-| Student registration | New student account created | Completed |
-| Student login | Valid credentials authenticate successfully | Completed |
-| Authenticated session | Protected application access works | Completed |
-| Quiz instructions | Instructions displayed before starting | Completed |
-| Quiz interaction | Student can select and submit answers | Completed |
-| Quiz timer | Countdown operates during the quiz | Completed |
-| Result calculation | Score displayed after completion | Completed |
-| Answer review | Student can review submitted answers | Completed |
-| Quiz history | Completed attempts saved and retrieved | Completed |
-| Performance statistics | Student-specific results displayed | Completed |
-| Student profile | Account information displayed | Completed |
-| Logout | Student session ends | Completed |
+| Backend health check | Server and database connected | Passed |
+| Mobile application launch | Application opens successfully | Passed |
+| Student registration | New account created | Passed |
+| Student login | Valid credentials authenticated | Passed |
+| Authenticated session | Protected application access works | Passed |
+| Quiz instructions | Instructions displayed | Passed |
+| Quiz interaction | Answers selected and submitted | Passed |
+| Quiz timer | Countdown operates | Passed |
+| Result calculation | Score displayed correctly | Passed |
+| Answer review | Submitted answers displayed | Passed |
+| Cloud quiz storage | Quiz attempt saved | Passed |
+| Quiz history | Previous attempts retrieved | Passed |
+| Performance statistics | Student-specific statistics displayed | Passed |
+| Student profile | Account information retrieved | Passed |
+| Account isolation | Separate student histories maintained | Passed |
+| Logout | Local session ends | Passed |
+| Re-login | Existing account records retrieved | Passed |
 
-These results describe functional prototype testing and do not represent a comprehensive production security or performance audit.
+### Development Diagnostics
+
+- Expo Doctor: 20/20 checks passed during dependency compatibility verification.
+- Expo dependency compatibility: Passed.
+- Backend dependency audit: Zero reported vulnerabilities.
+- Mobile dependency audit: Zero critical and high-severity findings.
+- Cloud-connected iPhone functional testing: Completed.
+
+Testing results represent developer-confirmed prototype functionality rather than an independent security or performance audit.
 
 ---
 
 ## 14. Current Limitations
 
-ExamX was developed as a university prototype, so its current implementation has several limitations.
+### Cloud Hosting Free Tier
 
-### Local Backend Hosting
+The backend uses Render's free hosting tier. Inactivity may cause the service to suspend temporarily, resulting in a slower initial request.
 
-The backend currently runs in a local development environment rather than on a publicly deployed production server.
+### Internet Dependency
 
-### Network Dependency
+Authentication, quiz result storage and cloud history retrieval require internet connectivity.
 
-The mobile application requires access to the backend for authentication and cloud-based quiz history.
+### Expo Development Environment
 
-### Local API Configuration
-
-The mobile API address is configured for the development network and may need to be updated when running on another computer or network.
+The application currently runs through Expo Go and requires the Metro development server. A standalone APK or IPA has not been produced.
 
 ### Limited Question Management
 
-The current quiz questions are maintained within the mobile application's question data file rather than through a complete administrative content management system.
+Questions are maintained within the mobile application's question data file rather than through a complete administrative content management system.
 
-### No Offline Quiz Backup
+### Offline Support
 
-Automatic offline backup and later synchronization of unsaved quiz attempts are not included in the current prototype.
+Automatic offline backup and synchronization of unsaved quiz attempts are not implemented.
 
-### Prototype Deployment
+### Remaining Dependency Findings
 
-The application is primarily intended for development, demonstration, and academic evaluation rather than public app-store distribution.
+Three moderate mobile dependency audit findings remain unresolved to preserve framework compatibility.
+
+### Production Readiness
+
+Additional security reviews, automated testing, monitoring and infrastructure improvements would be required before large-scale public distribution.
 
 ---
 
 ## 15. Future Enhancements
 
-Possible improvements for future versions include:
+- Dynamic database-driven question bank
+- Subject-based and difficulty-based quizzes
+- Administrative content management dashboard
+- Advanced performance analytics
+- Personalized practice recommendations
+- Question randomization
+- Offline quiz backup and synchronization
+- Push notifications
+- Enhanced accessibility and UI/UX
+- Automated unit and integration testing
+- Production monitoring and security hardening
+- Standalone Android and iOS application builds
+- App Store and Google Play distribution
+- Scalable production cloud infrastructure
 
-- **Dynamic Question Bank:** Manage questions through the backend database.
-- **Subject-Based Quizzes:** Organize questions by subject, topic, and difficulty.
-- **Administrative Dashboard:** Allow authorized administrators to manage quiz content.
-- **Advanced Analytics:** Provide performance trends and detailed learning insights.
-- **Personalized Recommendations:** Recommend practice topics based on previous results.
-- **Question Randomization:** Generate different question sets for each attempt.
-- **Offline Support:** Enable local quiz attempt storage and synchronization.
-- **Cloud Deployment:** Deploy the backend to a publicly accessible server.
-- **Push Notifications:** Notify students about practice schedules and reminders.
-- **Enhanced UI/UX:** Improve accessibility, navigation, and visual presentation.
-- **Automated Testing:** Add unit, integration, and end-to-end tests.
-- **Production Security:** Introduce deployment-grade monitoring, rate limiting, and other operational safeguards.
-
-These are proposed improvements and are not part of the completed university prototype.
+These enhancements are outside the completed university prototype scope.
 
 ---
 
@@ -668,20 +583,21 @@ These are proposed improvements and are not part of the completed university pro
 
 Developing ExamX provided practical experience in:
 
-- Mobile application development using React Native
-- Expo-based development and device testing
-- JavaScript programming across frontend and backend
-- RESTful API design and integration
-- Node.js and Express.js server development
+- React Native mobile application development
+- Expo development and physical device testing
+- Full-stack JavaScript programming
+- REST API design and integration
+- Node.js and Express.js backend development
 - MongoDB Atlas database integration
 - Mongoose data modeling
-- JWT-based authentication
-- Managing asynchronous API communication
-- Handling user-specific application data
-- Git version control and GitHub repository management
-- Full-stack debugging and application testing
-
-The project demonstrates the integration of multiple technologies into a functional mobile application.
+- JWT authentication
+- Secure token storage
+- Asynchronous API communication
+- Cloud backend deployment using Render
+- Environment variable management
+- Dependency security auditing
+- Git and GitHub version control
+- Full-stack debugging and functional testing
 
 ---
 
@@ -692,40 +608,52 @@ The project demonstrates the integration of multiple technologies into a functio
 | Project Name | ExamX |
 | Project Category | Educational Mobile Application |
 | Project Type | University Software Development Prototype |
-| Platform | React Native / Expo |
+| Frontend | React Native / Expo |
 | Programming Language | JavaScript |
 | Backend | Node.js / Express.js |
 | Database | MongoDB Atlas |
+| Cloud Hosting | Render |
 | Developer | Umme Iffat Sayma |
-| GitHub Username | [iffatsayma123](https://github.com/iffatsayma123) |
-| Repository | [ExamX](https://github.com/iffatsayma123/ExamX) |
-| Development Status | Core prototype completed |
+| University | East Delta University |
+| GitHub Username | iffatsayma123 |
+| Repository | https://github.com/iffatsayma123/ExamX |
+| Backend URL | https://examx-domq.onrender.com |
+| Development Status | Cloud-connected prototype completed |
+| Device Testing | Physical iPhone using Expo Go |
 
 ---
 
 ## 18. Project Status
 
-**ExamX University Prototype — Core Implementation Completed**
+**ExamX University Prototype — Core Implementation and Cloud Deployment Completed**
 
-The primary features have been implemented and functionally tested, including:
+Completed milestones:
 
-- Student registration and authentication
-- Timed MCQ practice
-- Automatic result calculation
-- Answer review
-- MongoDB-backed quiz attempt history
-- Student performance statistics
-- Profile management and logout
+- [x] Mobile application development
+- [x] Backend API development
+- [x] Student registration and authentication
+- [x] Timed MCQ practice
+- [x] Automatic result calculation
+- [x] Answer review
+- [x] Cloud-based quiz attempt storage
+- [x] Student performance statistics
+- [x] Profile and logout functionality
+- [x] MongoDB Atlas integration
+- [x] GitHub repository setup
+- [x] Render cloud backend deployment
+- [x] Critical and high-severity dependency remediation
+- [x] Cloud-connected iPhone functional testing
+- [x] Account data isolation testing
 
-The project source code is maintained in this GitHub repository.
+The project is maintained in this GitHub repository as a functional university software development prototype.
 
 ---
 
 ## 19. Acknowledgements
 
-This project was developed as part of university-level practical learning in mobile application development, backend programming, database integration, and full-stack software engineering.
+This project was developed as part of university-level practical learning in mobile application development, backend programming, database integration, cloud deployment and full-stack software engineering.
 
-The project uses open-source technologies and development tools, including React Native, Expo, Node.js, Express.js, MongoDB, and Git.
+The project uses open-source technologies and development tools, including React Native, Expo, Node.js, Express.js, MongoDB and Git.
 
 ---
 
@@ -737,7 +665,7 @@ Computer Science and Engineering Student
 
 East Delta University, Chattogram, Bangladesh
 
-GitHub: [github.com/iffatsayma123](https://github.com/iffatsayma123)
+GitHub: [iffatsayma123](https://github.com/iffatsayma123)
 
 ---
 
